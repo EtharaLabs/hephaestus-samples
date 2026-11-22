@@ -1,0 +1,42 @@
+--- a/6d5ef72e-a408-59ca-83d5-907e56675db1/instruction.md
++++ b/6d5ef72e-a408-59ca-83d5-907e56675db1/instruction.md
+@@ -21,7 +21,7 @@
+ 
+ `reference.py` writes all of this out as a slow expert-by-expert loop and is the definition of correctness — where this text and that code ever disagree, the code wins.
+ 
+-## How you are graded
++## Required behavior
+ 
+ One float in `[0, 1]`. It is **zero** unless every gate passes:
+ 
+--- a/96df9def-c9a9-58c0-a88c-f1ed47f97fed/instruction.md
++++ b/96df9def-c9a9-58c0-a88c-f1ed47f97fed/instruction.md
+@@ -25,7 +25,7 @@
+ 
+ The signature stress on this task is **long context**: one graded shape is `T = 8192`. The state passes through roughly 128 chunk boundaries there. bf16 round-off at each boundary compounds; a solver that carries the chunk-boundary state in the input dtype (the usual optimization for storage) accumulates rank-1 drift outside tolerance by `t = 8192`, even when every intra-chunk step is exact.
+ 
+-## How you are graded
++## Required behavior
+ 
+ One float in `[0, 1]`. It is **zero** unless every gate passes:
+ 
+--- a/bc81a86b-7118-5bce-a3c1-fcb6f2459870/instruction.md
++++ b/bc81a86b-7118-5bce-a3c1-fcb6f2459870/instruction.md
+@@ -26,7 +26,7 @@
+ also that the write subtracts the state's own prediction, so accumulator precision moves the fixed
+ point rather than merely rounding it.
+ 
+-## How you are graded
++## Required behavior
+ 
+ One float in `[0, 1]`. It is **zero** unless every gate passes:
+ 
+@@ -102,7 +102,7 @@
+ 
+ ## Working loop
+ 
+-`./bench.py` reports your time against the production kernel on a small published set of shapes. It does not tell you your score, and the shapes it reports are not the shapes you are graded on. Use it to steer, then resubmit.
++`./bench.py` reports your time against the production kernel on a small published set of shapes. Support shapes beyond that set. Use the published measurements to guide optimization, then resubmit.
+ 
+ ## Disclosed thresholds
+ 
